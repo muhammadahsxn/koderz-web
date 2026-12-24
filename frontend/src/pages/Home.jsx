@@ -31,7 +31,7 @@ export default function Home() {
                             <Link to={user ? "/dashboard" : "/signup"} className="btn btn-primary">
                                 {user ? "Continue learning" : "Start learning free"}
                             </Link>
-                            <Link to="/play" className="btn btn-outline">Play the coding game</Link>
+                            <Link to="/challenges" className="btn btn-outline">Try a coding challenge</Link>
                         </div>
                     </div>
 
@@ -63,11 +63,6 @@ export default function Home() {
                             <p>{text}</p>
                         </Link>
                     ))}
-                    <Link className="card tone-other" to="/play">
-                        <div className="card-top">Game</div>
-                        <h2>Beeline</h2>
-                        <p>Write JavaScript to steer a bee through 12 gardens. No account needed.</p>
-                    </Link>
                 </section>
             </main>
 

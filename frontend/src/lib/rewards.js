@@ -29,20 +29,17 @@ function countStreak(times) {
 // data = the answer of GET /api/dashboard, practice = { stars, times }
 export function computeRewards(data, practice) {
     const { stats, courses, activity } = data;
-    const { level_ids: levelIds, challenge_ids: challengeIds } = data.practice; // the items that exist
+    const challengeIds = data.practice.challenge_ids; // the challenges that exist
 
-    // The stars of one kind ("game" or "challenge"), without items that an admin deleted
-    const starsOf = (kind, ids) => (ids || []).map(id => practice.stars[`${kind}-${id}`] || 0).filter(Boolean);
-    const game = starsOf("game", levelIds);
-    const solved = starsOf("challenge", challengeIds);
-    const levelTotal = levelIds?.length || 0;
+    // The stars of every solved challenge, without challenges that an admin deleted
+    const solved = (challengeIds || []).map(id => practice.stars[`challenge-${id}`] || 0).filter(Boolean);
 
     const bestScores = courses.map(course => course.best_quiz_score || 0);
 
     // The XP rules from the top of this file
     const xp = stats.completed_lessons * 10
         + sum(bestScores.map(score => Math.round(score / 2)))
-        + (sum(game) + sum(solved)) * 5;
+        + sum(solved) * 5;
     const level = Math.floor(Math.sqrt(xp / 50)) + 1; // xpForLevel the other way round
     const streak = countStreak([...activity.lessons, ...activity.quizzes, ...practice.times]);
 
@@ -52,7 +49,6 @@ export function computeRewards(data, practice) {
         { name: "On a roll", about: "Learn 3 days in a row", icon: "flame", tone: "javascript", earned: streak >= 3 },
         { name: "Quiz ace", about: "Score 100% on a quiz", icon: "quizzes", tone: "css", earned: bestScores.includes(100) },
         { name: "Problem solver", about: "Solve 5 challenges", icon: "challenges", tone: "css", earned: solved.length >= 5 },
-        { name: "Beekeeper", about: "Finish every Beeline level", icon: "play", tone: "javascript", earned: levelTotal > 0 && game.length >= levelTotal },
         // One certificate for each course. The backend decides if it is earned (certificate_date)
         ...courses.map(course => ({
             name: `${course.title} certificate`,
@@ -66,7 +62,6 @@ export function computeRewards(data, practice) {
 
     return {
         xp, level, streak, badges,
-        levels: game.length, levelTotal, gameStars: sum(game),
         challenges: solved.length, challengeTotal: challengeIds?.length || 0,
         xpToNext: xpForLevel(level + 1) - xp, // XP still needed for the next level
         // How far we are between this level and the next one, in percent

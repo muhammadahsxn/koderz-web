@@ -17,7 +17,7 @@ export default function Dashboard() {
     useTitle("Dashboard");
     const { profile } = useAuth();
     const { data, error } = useApi("/dashboard"); // all numbers in ONE answer
-    const { practice } = usePractice();           // the stars of the game and the challenges
+    const { practice } = usePractice();           // the stars of the challenges
 
     if (error) return <ErrorPage message={error} />;
     if (!data || !practice || !profile) return <Loading />; // wait until all three are here

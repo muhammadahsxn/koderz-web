@@ -7,7 +7,6 @@ import Avatar from "./Avatar.jsx";
 const MEMBER_LINKS = [
     ["/dashboard", "Dashboard", "home"],
     ["/courses", "Courses", "courses"],
-    ["/play", "Beeline game", "play"],
     ["/challenges", "Challenges", "challenges"],
     ["/playground", "Playground", "playground"],
     ["/quizzes", "Quizzes", "quizzes"]
@@ -16,7 +15,6 @@ const MEMBER_LINKS = [
 // The menu for visitors
 const GUEST_LINKS = [
     ["/", "Home", "home"],
-    ["/play", "Beeline game", "play"],
     ["/challenges", "Challenges", "challenges"],
     ["/playground", "Playground", "playground"]
 ];

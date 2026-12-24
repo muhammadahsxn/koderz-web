@@ -8,7 +8,6 @@
     .rail { margin-right: 20px; }
     .rail-courses { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     .admin-grid { grid-template-columns: minmax(0, 1fr); }
-    .landing-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .playground-title { flex-basis: 140px; }
     .playground-toolbar p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
@@ -17,8 +16,7 @@
     .lesson-layout { grid-template-columns: minmax(0, 1fr); }
     .lesson-sidebar { position: static; max-height: none; }
     .hero { grid-template-columns: minmax(0, 1fr); }
-    .game-layout, .challenge-layout { grid-template-columns: minmax(0, 1fr); }
-    .level-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .challenge-layout { grid-template-columns: minmax(0, 1fr); }
     .playground-toolbar .actions { order: 1; flex-basis: 100%; }
 }
 

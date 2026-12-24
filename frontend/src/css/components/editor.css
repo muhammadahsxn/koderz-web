@@ -1,5 +1,5 @@
 /* The code editor with its colours, and the output box beside it.
-   Used by the playground, the game and the challenges. */
+   Used by the playground and the challenges. */
 
 .tok-tag { color: #bdf0da; }
 .tok-attr { color: #fcdeb8; }

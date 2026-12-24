@@ -8,7 +8,7 @@ import ContentTab from "../components/admin/ContentTab.jsx";
 // The buttons at the top: [name in the code, text on the button]
 const TABS = [
     ["overview", "Overview"], ["users", "Users"], ["lessons", "Lessons"], ["exercises", "Quiz questions"],
-    ["challenges", "Challenges"], ["game-levels", "Game levels"], ["templates", "Templates"]
+    ["challenges", "Challenges"], ["templates", "Templates"]
 ];
 
 // The admin page. RequireAdmin (see App.jsx) hides it from students, but the real protection
@@ -34,7 +34,7 @@ export default function Admin() {
 
             {tab === "overview" && <Overview />}
             {tab === "users" && <Users />}
-            {/* The other five tabs are the same component with a different description.
+            {/* The other four tabs are the same component with a different description.
                 key: another tab starts with a fresh form */}
             {CONTENT[tab] && <ContentTab key={tab} kind={CONTENT[tab]} />}
         </main>

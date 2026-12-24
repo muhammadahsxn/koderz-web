@@ -1,18 +1,12 @@
-// Describes the five kinds of content that an admin can manage. ContentTab.jsx builds the table
-// and the form from these descriptions, so we do not write the same page five times.
+// Describes the four kinds of content that an admin can manage. ContentTab.jsx builds the table
+// and the form from these descriptions, so we do not write the same page four times.
 //   path      the backend address,  list = the name of the list in its answer
 //   columns   the table: [title, function that gives the text of a cell]
 //   fields    the form. A field can have: options (a dropdown), rows (a big box), code (a code box),
 //             number, value (the start value), hint, courses (choose a course), checks (list of checks)
 //   test      runs the solution and says what is wrong, or "" when all is good
 import { runChallengeChecks } from "./challengeRunner.js";
-import { countBlocks } from "./gameEngine.js";
-import { runProgram } from "./gameRunner.js";
 import { LANGUAGES } from "./challenges.js";
-
-// Gardens are lists in the database, but text in the form (an empty line between two gardens)
-const mapsToText = maps => maps.map(map => map.join("\n")).join("\n\n");
-const textToMaps = text => text.trim().split(/\n\s*\n/).map(map => map.split("\n").map(row => row.trim()));
 
 // Does the solution pass every check, and does the starter code NOT pass yet?
 async function testChallenge(item) {
@@ -21,19 +15,6 @@ async function testChallenge(item) {
     if (failed.length) return `The solution does not pass: ${failed.join("; ")}.`;
     const started = await runChallengeChecks(item, item.starter);
     return started.every(Boolean) ? "The starter code already passes every check." : "";
-}
-
-// Does the solution work in every garden, with few enough blocks?
-async function testLevel(item) {
-    const start = [item.start_x, item.start_y, item.direction];
-    const { results, error } = await runProgram(item.solution, item.maps, start);
-    if (error) return error;
-    const lost = results.findIndex(result => !result.won); // -1 = no garden was lost
-    if (lost >= 0) return `The solution does not work in garden ${lost + 1}: ${results[lost].message}`;
-    const blocks = countBlocks(item.solution);
-    if (blocks > item.par) return `The solution uses ${blocks} blocks, but three stars needs ${item.par} or fewer.`;
-    const started = await runProgram(item.starter, item.maps, start);
-    return started.results?.every(result => result.won) ? "The starter code already solves this level." : "";
 }
 
 export const CONTENT = {
@@ -83,26 +64,6 @@ export const CONTENT = {
             { name: "checks", label: "Checks", checks: true, hint: "A test is JavaScript that is true when the student got it right, like: document.querySelectorAll(\"h1\").length === 1" }
         ]
     },
-    "game-levels": {
-        title: "Beeline levels", one: "level", path: "/admin/content/game-levels", list: "items",
-        deleteText: "The stars students earned with it will also be removed.",
-        columns: [["#", item => item.sort_order], ["Title", item => item.title], ["Teaches", item => item.teaches], ["Gardens", item => item.maps.length]],
-        preview: () => "/play",
-        test: testLevel,
-        fields: [
-            { name: "title", label: "Title" },
-            { name: "teaches", label: "Teaches", hint: "For example: for loops" },
-            { name: "goal", label: "Goal", rows: 3 },
-            { name: "sort_order", label: "Order", number: true, hint: "Lower numbers come first." },
-            { name: "maps", label: "Gardens", code: true, toText: mapsToText, fromText: textToMaps, hint: ". grass, # hedge, ~ pond, 1-9 a flower that needs that many pollinate(). Put an empty line between gardens. The program must work in all of them." },
-            { name: "start_x", label: "Start column (0 is the left one)", number: true, value: 0 },
-            { name: "start_y", label: "Start row (0 is the top one)", number: true, value: 0 },
-            { name: "direction", label: "The bee looks", number: true, value: 1, options: { 0: "Up", 1: "Right", 2: "Down", 3: "Left" } },
-            { name: "par", label: "Blocks for three stars", number: true, value: 5 },
-            { name: "starter", label: "Starter code (optional)", code: true },
-            { name: "solution", label: "Solution", code: true, hint: "Only admins see this. It is used to test the level." }
-        ]
-    },
     templates: {
         title: "Playground templates", one: "template", path: "/admin/content/templates", list: "items",
         columns: [["#", item => item.sort_order], ["Name", item => item.name], ["Description", item => item.about]],
@@ -126,7 +87,6 @@ export function itemToForm(kind, item, courses, nextOrder) {
     for (const field of kind.fields) {
         const saved = item[field.name];
         if (field.checks) values[field.name] = saved || [{ text: "", test: "" }];  // start with one empty check
-        else if (field.toText && saved) values[field.name] = field.toText(saved);
         else if (field.courses) values[field.name] = saved ?? courses[0]?.id ?? "";
         else if (field.name === "sort_order") values[field.name] = saved ?? nextOrder;
         // The saved value, or the start value, or the first option of a dropdown, or nothing
@@ -142,7 +102,6 @@ export function formToItem(kind, values) {
         const value = values[field.name];
         // Leave out checks that are completely empty
         if (field.checks) item[field.name] = value.filter(check => check.text.trim() || check.test.trim());
-        else if (field.fromText) item[field.name] = field.fromText(value);
         else if (field.number) item[field.name] = value === "" ? null : Number(value); // a form gives text, we need a number
         else item[field.name] = value;
     }

@@ -1,4 +1,4 @@
-/* Stars of the game and the challenges. */
+/* Stars of the challenges. */
 
 .star { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .star.on { fill: currentColor; }

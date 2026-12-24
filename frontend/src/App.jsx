@@ -22,7 +22,6 @@ import Profile from "./pages/Profile.jsx";
 import Playground from "./pages/Playground.jsx";
 import Challenges from "./pages/Challenges.jsx";
 import Challenge from "./pages/Challenge.jsx";
-import Play from "./pages/Play.jsx";
 import Certificate from "./pages/Certificate.jsx";
 import Admin from "./pages/Admin.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -51,7 +50,6 @@ export default function App() {
         <Route path="/playground" element={<Playground />} />
         <Route path="/challenges" element={<Challenges />} />
         <Route path="/challenges/:id" element={<Challenge />} />
-        <Route path="/play" element={<Play />} />
 
         {/* Only for people who are logged in. ":id" is a changing part, like the 5 in /lessons/5 */}
         <Route element={<RequireLogin />}>

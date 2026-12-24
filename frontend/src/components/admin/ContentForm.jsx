@@ -28,7 +28,7 @@ export default function ContentForm({ kind, item, courses, nextOrder, onSaved, o
         }
     }
 
-    // Runs the solution of a challenge or level. Gives back what is wrong, or ""
+    // Runs the solution of a challenge. Gives back what is wrong, or ""
     async function findProblem() {
         const newItem = formToItem(kind, values);
         if (!kind.test || !newItem.solution.trim()) return ""; // nothing to test

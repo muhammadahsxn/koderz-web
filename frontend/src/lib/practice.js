@@ -1,12 +1,12 @@
-// Remembers the stars from the Beeline game and the coding challenges.
+// Remembers the stars from the coding challenges.
 // They are always saved in this browser, and also in the account when you are logged in.
-// Every item has a name like "game-3" or "challenge-12"
+// Every item has a name like "challenge-12"
 import { api } from "./api.js";
 
 // The name under which this browser keeps the stars: one for each user, and one for guests
 const storageKey = userId => `koderz-practice-${userId || "guest"}`;
 
-// Reads the stars from this browser: { "game-1": 3, "challenge-4": 1 }
+// Reads the stars from this browser: { "challenge-4": 1, "challenge-7": 3 }
 function readStars(userId) {
     try {
         return JSON.parse(localStorage.getItem(storageKey(userId))) || {};
@@ -39,7 +39,7 @@ export async function loadPractice(userId) {
             try {
                 account[item] = (await sendStars(item, count)).stars;
             } catch (error) {
-                // 404 = an admin deleted this level, so leave it out. Keep the star for any other problem
+                // 404 = an admin deleted this challenge, so leave it out. Keep the star for any other problem
                 if (error.status !== 404) account[item] = count;
             }
         }

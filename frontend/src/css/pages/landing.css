@@ -51,7 +51,7 @@
 }
 #demoButton:hover { background: var(--mint-deep); }
 
-.landing-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.landing-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .landing-cards .card { min-height: 220px; }
 
 .site-footer { padding-top: 26px; color: var(--muted); font-size: 14px; }

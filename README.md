@@ -7,7 +7,7 @@
 ![Express 5](https://img.shields.io/badge/Express-5-000000)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E)
 
-Koderz teaches HTML, CSS and JavaScript in the browser. Students read short lessons, try the code right away, solve challenges that are checked automatically, fly a bee through a coding game and take quizzes. Admins manage the content from the website.
+Koderz teaches HTML, CSS and JavaScript in the browser. Students read short lessons, try the code right away, solve challenges that are checked automatically, and take quizzes. Admins manage the content from the website.
 
 It is a full-stack project: a React frontend, a Node.js and Express API, and a Supabase (PostgreSQL) database.
 
@@ -29,15 +29,14 @@ It is a full-stack project: a React frontend, a Node.js and Express API, and a S
 - **Quizzes** of up to 15 questions, picked and graded on the server.
 - **Playground** with HTML, CSS and JavaScript, a console, templates and saved projects.
 - **Code challenges** that check the code automatically.
-- **Beeline**, a game where JavaScript code flies a bee to every flower.
 - **Dashboard** with progress, an activity chart, XP, levels, streaks and badges.
 - **Certificates** to print, for every lesson of a course plus at least 70% on its quiz.
 - **Account** with sign-up, login, password reset, name and profile picture.
 
-The playground, the challenges and the game also work without an account.
+The playground and the challenges also work without an account.
 
 **For admins**
-- Add, edit and delete lessons, quiz questions, challenges, game levels and playground templates.
+- Add, edit and delete lessons, quiz questions, challenges and playground templates.
 - See the totals, and all users with their activity.
 
 ## Tech stack
@@ -151,7 +150,7 @@ koderz-web/
 │       ├── components/       shared pieces, and pieces of single pages
 │       ├── context/          login state and short messages
 │       ├── hooks/            reusable React logic
-│       ├── lib/              API calls, Supabase login, game and challenge code
+│       ├── lib/              API calls, Supabase login, challenge code
 │       └── css/              stylesheets
 ├── CLAUDE.md                 working notes for the code
 ├── package.json              build and start commands for hosting
@@ -167,7 +166,6 @@ koderz-web/
 | `/forgot-password`, `/reset-password` | Ask for a reset link, choose a new password | Everyone |
 | `/playground` | Free coding | Everyone |
 | `/challenges`, `/challenges/:id` | All challenges, one challenge | Everyone |
-| `/play` | Beeline, the coding game | Everyone |
 | `/dashboard` | Progress, activity and badges | Login |
 | `/courses`, `/courses/:id` | All courses, one course | Login |
 | `/lessons/:id` | One lesson | Login |
@@ -198,7 +196,6 @@ Protected routes need the header `Authorization: Bearer <token>`. Errors look li
 | GET | `/api/config` | Supabase address and publishable key |
 | GET | `/api/content/challenges` | All challenges |
 | GET | `/api/content/challenges/:id` | One challenge |
-| GET | `/api/content/game-levels` | All game levels |
 | GET | `/api/content/templates` | All playground templates |
 
 **Login needed**
@@ -215,7 +212,7 @@ Protected routes need the header `Authorization: Bearer <token>`. Errors look li
 | POST | `/api/quizzes/:courseId/submit` | Grade the quiz and save the score |
 | GET | `/api/quizzes/attempts/me` | Own quiz results |
 | GET | `/api/practice` | Own stars |
-| PUT | `/api/practice/:itemId` | Save stars for a level or challenge |
+| PUT | `/api/practice/:itemId` | Save stars for a challenge |
 | GET | `/api/dashboard` | Data for the dashboard |
 
 **Admins only**
@@ -231,7 +228,7 @@ Protected routes need the header `Authorization: Bearer <token>`. Errors look li
 | GET, POST | `/api/admin/content/:type` | List or add content |
 | PUT, DELETE | `/api/admin/content/:type/:id` | Edit or delete content |
 
-`:type` is `challenges`, `game-levels` or `templates`.
+`:type` is `challenges` or `templates`. The backend also still has unused `game-levels` routes from a game that was removed from the site.
 
 ## Security
 
@@ -242,7 +239,7 @@ Protected routes need the header `Authorization: Bearer <token>`. Errors look li
 - **Quizzes:** the correct answers are not sent before the quiz is submitted, and only the server saves scores.
 - **Student code:** it runs in the browser inside a sandboxed `<iframe>`, away from the site and the login.
 
-Stars from the game and the challenges are reported by the browser, so they could be faked. They only count for XP and badges, not for quizzes or certificates.
+Stars from the challenges are reported by the browser, so they could be faked. They only count for XP and badges, not for quizzes or certificates.
 
 ## Deploy on Render
 

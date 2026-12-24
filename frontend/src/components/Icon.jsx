@@ -1,7 +1,6 @@
 // The drawings of our line icons. Each one is SVG on a 24 x 24 grid:
 // path = a line, rect = a box, circle = a circle. <>...</> groups several shapes
 const ICONS = {
-    play: <><rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500v.01M17.500 13.500v.01"/></>,
     challenges: <><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12v.01"/></>,
     flame: <><path d="M12 3c.5 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2-4.500.3 1.500 1 2 1.800 2C11.500 9 10.500 6 12 3z"/></>,
     home: <><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></>,

@@ -14,7 +14,6 @@ export default function Overview() {
         ["Quiz questions", stats.exercises],
         ["Courses", stats.courses],
         ["Challenges", stats.challenges ?? "–"],
-        ["Game levels", stats.game_levels ?? "–"],
         ["Templates", stats.templates ?? "–"],
         ["Lesson completions", stats.lesson_completions],
         ["Quiz attempts", stats.quiz_attempts]
